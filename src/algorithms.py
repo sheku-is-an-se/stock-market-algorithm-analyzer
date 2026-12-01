@@ -34,6 +34,27 @@ def divide_and_conquer(prices):
 
     return solve(0, len(prices) - 1)
 
+def kadane(prices):
+    max_profit = 0
+    current_profit = 0
+    buy = None
+    sell = None
+    start = 0
+
+    for i in range(1, len(prices)):
+        current_profit += prices[i] - prices[i - 1]
+
+        if current_profit < 0:
+            current_profit = 0
+            start = i
+
+        if current_profit > max_profit:
+            max_profit = current_profit
+            buy = start
+            sell = i
+
+    return max_profit, buy, sell
+
 if __name__ == "__main__":
     from data_loader import load_data
 
@@ -46,3 +67,4 @@ if __name__ == "__main__":
     print("Buy date:", data.iloc[buy]["Date"])
     print("Sell date:", data.iloc[sell]["Date"])
     print("Divide and conquer:", divide_and_conquer(prices))
+    print("Kadane:", kadane(prices))
