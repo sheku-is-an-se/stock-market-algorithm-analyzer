@@ -14,6 +14,26 @@ def brute_force(prices):
 
     return max_profit, buy_index, sell_index
 
+def divide_and_conquer(prices):
+    def solve(left, right):
+        if left >= right:
+            return 0, None, None
+
+        mid = (left + right) // 2
+
+        left_result = solve(left, mid)
+        right_result = solve(mid + 1, right)
+
+        buy = min(range(left, mid + 1), key=lambda i: prices[i])
+        sell = max(range(mid + 1, right + 1), key=lambda i: prices[i])
+
+        cross_result = (prices[sell] - prices[buy], buy, sell)
+
+        return max(left_result, right_result, cross_result,
+                   key=lambda result: result[0])
+
+    return solve(0, len(prices) - 1)
+
 if __name__ == "__main__":
     from data_loader import load_data
 
@@ -25,3 +45,4 @@ if __name__ == "__main__":
     print("Maximum gain:", round(profit, 2))
     print("Buy date:", data.iloc[buy]["Date"])
     print("Sell date:", data.iloc[sell]["Date"])
+    print("Divide and conquer:", divide_and_conquer(prices))
