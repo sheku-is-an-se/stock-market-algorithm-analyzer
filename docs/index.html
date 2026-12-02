@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Algorithm Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <p>CPS 3440 | Analysis of Algorithms</p>
+    <h1>Stock Market Algorithm Analyzer</h1>
+    <p>Comparing algorithm performance using historical S&P 500 data.</p>
+    <a href="https://github.com/sheku-is-an-se/stock-market-algorithm-analyzer">
+        View GitHub Repository
+    </a>
+</header>
+
+<main>
+    <section>
+        <h2>The Problem</h2>
+        <p>Find the largest historical increase in the S&P 500 index
+            while comparing the efficiency of three algorithms.</p>
+    </section>
+
+    <section>
+        <h2>Dataset</h2>
+        <p>23,323 historical records from 1927 to 2020.</p>
+        <a href="https://www.kaggle.com/datasets/henryhan117/sp-500-historical-data">
+            View Dataset
+        </a>
+    </section>
+
+    <section>
+        <h2>The Solution</h2>
+        <p>An interactive Python application that allows users to select
+            an algorithm and determine the maximum historical gain.</p>
+    </section>
+
+    <section>
+        <h2>Algorithms and Complexity</h2>
+        <table>
+            <tr>
+                <th>Algorithm</th>
+                <th>Time</th>
+                <th>Auxiliary Space</th>
+            </tr>
+            <tr>
+                <td>Brute Force</td>
+                <td>O(n²)</td>
+                <td>O(1)</td>
+            </tr>
+            <tr>
+                <td>Divide and Conquer</td>
+                <td>O(n log n)</td>
+                <td>O(log n)</td>
+            </tr>
+            <tr>
+                <td>Kadane's Algorithm</td>
+                <td>O(n)</td>
+                <td>O(1)</td>
+            </tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>Experimental Results</h2>
+        <p>At 10,000 records, Kadane's algorithm was approximately
+            2,581 times faster than brute force.</p>
+
+        <img src="images/runtime_comparison.png"
+             alt="Algorithm runtime comparison">
+
+        <img src="images/memory_comparison.png"
+             alt="Algorithm memory comparison">
+    </section>
+
+    <section>
+        <h2>Application Demonstration</h2>
+        <pre>
+Algorithm: Kadane
+Records analyzed: 10000
+Maximum gain: 93.19 index points
+Buy date: 1932-06-01
+Sell date: 1967-09-25
+        </pre>
+    </section>
+
+    <section>
+        <h2>Technologies</h2>
+        <p>Python, Pandas, Matplotlib, Unittest, Git and GitHub.</p>
+    </section>
+
+    <section>
+        <h2>Developer</h2>
+        <p>Sheku Koroma | Computer Science</p>
+        <p>Individual project: algorithm implementation,
+            testing, benchmarking and application development.</p>
+    </section>
+</main>
+
+<footer>
+    CPS 3440 — Fall 2026
+</footer>
+
+</body>
+</html>
