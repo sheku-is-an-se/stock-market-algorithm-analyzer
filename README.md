@@ -78,6 +78,11 @@ python -m benchmarks.visualize
 - docs/ - Project website
 - presentation/ - Final presentation
 
+## Resume Highlights
+
+- Implemented and benchmarked three algorithms using 23,323 historical S&P 500 records.
+- Demonstrated a 2,581x runtime improvement using Kadane's algorithm over brute force at 10,000 records.
+
 ## Project Website
 
 [GitHub Pages](https://sheku-is-an-se.github.io/stock-market-algorithm-analyzer/)
